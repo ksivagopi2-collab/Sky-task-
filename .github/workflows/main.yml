@@ -90,6 +90,7 @@ jobs:
                   String head = "Sky Task";
                   String tasks = "";
                   String money = "";
+                  String buy = "";
                   String rem = "";
                   try {
                       SharedPreferences sp = c.getSharedPreferences("skywidget", Context.MODE_PRIVATE);
@@ -113,6 +114,20 @@ jobs:
                           }
                           if (ta.length() > n) sb.append("\n+").append(ta.length() - n);
                           tasks = sb.toString();
+                      }
+
+                      JSONArray ba = o.optJSONArray("buy");
+                      if (ba == null || ba.length() == 0) {
+                          buy = "\uD83E\uDDFA " + lab.optString("noBuy", "Nothing to buy");
+                      } else {
+                          StringBuilder bb = new StringBuilder("\uD83E\uDDFA " + lab.optString("buy", "Buy today") + ": ");
+                          for (int i = 0; i < ba.length(); i++) {
+                              JSONObject b = ba.optJSONObject(i);
+                              if (b == null) continue;
+                              if (i > 0) bb.append(" \u00B7 ");
+                              bb.append(b.optString("n", "")).append(" ").append(b.optInt("c", 0));
+                          }
+                          buy = bb.toString();
                       }
 
                       boolean hide = o.optBoolean("hide", false);
@@ -155,6 +170,7 @@ jobs:
                   }
                   v.setTextViewText(R.id.w_head, head);
                   v.setTextViewText(R.id.w_tasks, tasks);
+                  v.setTextViewText(R.id.w_buy, buy);
                   v.setTextViewText(R.id.w_money, money);
                   v.setTextViewText(R.id.w_rem, rem);
                   Intent i = new Intent(c, MainActivity.class);
@@ -225,6 +241,14 @@ jobs:
                   android:layout_marginTop="6dp"
                   android:textColor="#FFFFFF"
                   android:textSize="13sp" />
+              <TextView
+                  android:id="@+id/w_buy"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="6dp"
+                  android:textColor="#FFFFFF"
+                  android:textSize="13sp"
+                  android:textStyle="bold" />
               <TextView
                   android:id="@+id/w_money"
                   android:layout_width="match_parent"
